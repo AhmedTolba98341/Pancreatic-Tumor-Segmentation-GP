@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>PancreasAI proof of concept</title>
+<link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<p id="banner">Research prototype – not for clinical use</p>
+<header hidden id="top"><strong>PancreasAI</strong><span id="who"></span><button id="logout">Log out</button></header>
+<p id="message" role="alert" hidden></p>
+
+<main id="login-page">
+  <form id="login-form">
+    <h1>Log in</h1>
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button>Log in</button>
+    <p class="note">Test accounts only. Approvals from test accounts are labelled as simulated.</p>
+  </form>
+</main>
+
+<main id="list-page" hidden>
+  <section>
+    <h1>CT worklist</h1>
+    <table id="worklist"><thead><tr><th>Case</th><th>Data</th><th>Source ID</th><th>Status</th><th>Reason</th><th></th></tr></thead><tbody></tbody></table>
+  </section>
+  <form id="upload-form" class="card">
+    <h2>Upload a CT</h2>
+    <label>CT (.zip of DICOM, or research NIfTI) <input type="file" name="ct" required></label>
+    <label>Lesion mask, optional (NIfTI) <input type="file" name="lesion"></label>
+    <label>Anatomy label map, optional (NIfTI) <input type="file" name="anatomy"></label>
+    <label>Where the masks come from <select name="source"><option value="">No masks</option><option>Ground truth</option><option>Synthetic</option></select></label>
+    <button>Upload</button>
+  </form>
+</main>
+
+<main id="audit-page" hidden>
+  <h1>Audit log</h1>
+  <table id="audit"><thead><tr><th>Time (UTC)</th><th>User</th><th>Action</th><th>Object</th><th>Detail</th></tr></thead><tbody></tbody></table>
+</main>
+
+<main id="case-page" hidden>
+  <div id="case-head"><button id="back">Back to worklist</button><h1 id="case-title"></h1><span id="provenance"></span></div>
+  <p id="warning" hidden></p>
+  <div id="viewer">
+    <div id="planes"></div>
+    <aside>
+      <section class="card"><h2>Display</h2>
+        <label><input type="checkbox" id="show-anatomy" checked> Pancreas regions and anatomy</label>
+        <label><input type="checkbox" id="show-lesion" checked> Lesions</label>
+        <label>Opacity <input type="range" id="opacity" min="0" max="100" value="45"></label>
+        <label>Window level <input type="range" id="level" min="-400" max="600" value="65"></label>
+        <label>Window width <input type="range" id="width" min="50" max="2000" value="350"></label>
+        <div id="legend"></div>
+      </section>
+      <section class="card"><h2>Findings</h2><div id="findings"></div></section>
+      <section class="card" id="edit-tools"><h2>Edit on the axial view</h2>
+        <div class="row"><button id="tool-move" aria-pressed="true">Navigate</button><button id="tool-brush" aria-pressed="false">Brush</button><button id="tool-erase" aria-pressed="false">Eraser</button></div>
+        <label>Size <input type="range" id="brush" min="1" max="20" value="5"></label>
+        <div class="row"><button id="save" disabled>Save new version</button><button id="cancel" disabled>Discard</button></div>
+        <button id="draw">Draw a missed lesion</button>
+      </section>
+      <section class="card"><h2>Review and report</h2>
+        <div id="review"></div>
+        <label>Contrast phase <select id="phase"><option>non-contrast</option><option>arterial</option><option>portal-venous</option><option>delayed</option></select></label>
+        <button id="confirm-phase">Confirm phase</button>
+        <p id="blockers"></p>
+        <button id="report">Generate report</button>
+        <div id="reports"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

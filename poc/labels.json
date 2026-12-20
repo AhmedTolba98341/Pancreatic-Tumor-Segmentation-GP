@@ -1,0 +1,205 @@
+{
+ "source": "https://github.com/MrGiovanni/PanTS data/README.md, commit b11e88a846f26f10f972ffbc6a0a838c455d5711",
+ "released_labels": 28,
+ "model_1_classes": 26,
+ "checked_against_local_files": "28 files with these names in each of the audited cases; the lesion file is called pancreatic_tumor in the label archive used",
+ "note": "Nine structures are PROPOSED for Model 2. The SRS does not fix the list, so it needs supervisor approval.",
+ "labels": [
+  {
+   "original_id": 1,
+   "original_label": "adrenal_gland_left",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 2,
+   "original_label": "adrenal_gland_right",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 3,
+   "original_label": "aorta",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 4,
+   "original_label": "bladder",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 5,
+   "original_label": "celiac_artery",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Runs above the body; key tumour-vessel contact."
+  },
+  {
+   "original_id": 6,
+   "original_label": "colon",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 7,
+   "original_label": "common_bile_duct",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Passes through the head; blocked by head tumours."
+  },
+  {
+   "original_id": 8,
+   "original_label": "duodenum",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Touches the head and can look like a lesion."
+  },
+  {
+   "original_id": 9,
+   "original_label": "femur_left",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 10,
+   "original_label": "femur_right",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 11,
+   "original_label": "gall_bladder",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 12,
+   "original_label": "kidney_left",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 13,
+   "original_label": "kidney_right",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 14,
+   "original_label": "liver",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 15,
+   "original_label": "lung_left",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 16,
+   "original_label": "lung_right",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 17,
+   "original_label": "pancreas",
+   "model_1_target": false,
+   "used_by_model_2": false,
+   "reason": "Excluded: it is the union of head, body and tail (SRS FR-06)."
+  },
+  {
+   "original_id": 18,
+   "original_label": "pancreas_body",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Location of the lesion; needed for head, body or tail."
+  },
+  {
+   "original_id": 19,
+   "original_label": "pancreas_head",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Location of the lesion; needed for head, body or tail."
+  },
+  {
+   "original_id": 20,
+   "original_label": "pancreas_tail",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Location of the lesion; needed for head, body or tail."
+  },
+  {
+   "original_id": 21,
+   "original_label": "pancreatic_duct",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Tumours often block and widen the duct."
+  },
+  {
+   "original_id": 22,
+   "original_label": "postcava",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 23,
+   "original_label": "prostate",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 24,
+   "original_label": "spleen",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 25,
+   "original_label": "stomach",
+   "model_1_target": true,
+   "used_by_model_2": false,
+   "reason": "Segmented by Model 1; farther from the pancreas, so left out of Model 2 to save GPU memory."
+  },
+  {
+   "original_id": 26,
+   "original_label": "superior_mesenteric_artery",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Runs behind the neck; key tumour-vessel contact."
+  },
+  {
+   "original_id": 27,
+   "original_label": "veins",
+   "model_1_target": true,
+   "used_by_model_2": true,
+   "reason": "Portal and splenic veins run along the pancreas."
+  },
+  {
+   "original_id": 28,
+   "original_label": "pancreatic_lesion",
+   "model_1_target": false,
+   "used_by_model_2": false,
+   "reason": "Excluded: target of Model 2, not anatomy."
+  }
+ ]
+}
