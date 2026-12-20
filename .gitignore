@@ -1,0 +1,13 @@
+*.nii
+*.nii.gz
+*.dcm
+*.npz
+*.maf
+*.zip
+*.tar.gz
+*.pth
+*.pt
+data/
+__pycache__/
+.ipynb_checkpoints/
+.env
